@@ -230,9 +230,11 @@ def source_list(ctx, notebook_id, json_output, client_auth):
 )
 @click.option("--title", help="Title for text sources")
 @click.option("--mime-type", help="MIME type for file sources")
+@click.option("--timeout", type=float, default=30.0,
+              help="HTTP request timeout in seconds (default: 30). Increase for slow URLs.")
 @click.option("--json", "json_output", is_flag=True, help="Output as JSON")
 @with_client
-def source_add(ctx, content, notebook_id, source_type, title, mime_type, json_output, client_auth):
+def source_add(ctx, content, notebook_id, source_type, title, mime_type, json_output, timeout, client_auth):
     """Add a source to a notebook.
 
     \b
